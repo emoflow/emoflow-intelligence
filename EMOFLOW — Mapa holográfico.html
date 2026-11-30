@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMOFLOW — Inteligencia Emocional Territorial</title>
+<meta name="description" content="EMOFLOW mide la saturación emocional de territorios y destinos antes de que colapse la infraestructura física. Modelos estocásticos transparentes, cero cajas negras.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%235ff3ff' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='%23ffb347' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='11' fill='%23ff5a4e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#02070c;--ink:#e6f6f5;--mute:#7fa3ab;--cy:#5ff3ff;--am:#ffb347;--co:#ff5a4e;--gr:#7ee08f;--ln:rgba(95,243,255,.28);color-scheme:dark;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+body{font:400 16px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(95,243,255,.035) 0 1px,transparent 1px 3px)}
+main,nav,footer{position:relative;z-index:2}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px;width:100%}
+section{min-height:100svh;display:flex;align-items:center;padding:96px 0}
+h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,12vw,7.4rem);font-weight:700;text-shadow:-2px 0 rgba(255,90,78,.55),2px 0 rgba(95,243,255,.55);animation:gl 1.6s steps(1) 1}
+h1 small{display:block;font:400 clamp(.9rem,2.6vw,1.35rem)/1.3 'IBM Plex Mono',monospace;color:var(--cy);margin-top:18px;letter-spacing:0;text-shadow:none}
+@keyframes gl{0%{transform:translate(0)}8%{transform:translate(-6px,2px);clip-path:inset(10% 0 55% 0)}16%{transform:translate(7px,-2px);clip-path:inset(60% 0 8% 0)}24%{transform:none;clip-path:none}60%{transform:translate(3px,0);clip-path:inset(30% 0 40% 0)}66%,100%{transform:none;clip-path:none}}
+h2{font-size:clamp(1.6rem,4.6vw,3rem);font-weight:700;max-width:20ch;margin-bottom:18px}
+h3{font-size:1.02rem;font-weight:700;margin-bottom:8px;letter-spacing:0}
+.lead{color:var(--mute);max-width:58ch}
+.hero .lead{font-size:1.15rem;margin:24px 0 30px;color:var(--ink);max-width:36ch}
+.mono{font-family:'IBM Plex Mono',monospace}
+.cy{color:var(--cy)}.am{color:var(--am)}
+.p{position:relative;padding:20px;background:rgba(2,12,18,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ln)}
+.p::before,.p::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--cy)}
+.p::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.p::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.p p{color:var(--mute);font-size:.95rem}
+.g{display:grid;gap:14px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.btn{display:inline-block;padding:12px 22px;background:var(--cy);color:#001316!important;font:500 .9rem 'IBM Plex Mono',monospace;text-decoration:none;border:1px solid var(--cy);transition:box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 0 26px rgba(95,243,255,.55)}
+.btn.o{background:rgba(2,12,18,.5);color:var(--ink)!important;border-color:var(--ln)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;padding-top:env(safe-area-inset-top,0px);background:rgba(2,7,12,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);z-index:50}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font:700 1rem 'Unbounded',sans-serif;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{width:22px;height:22px}
+.links{display:flex;gap:22px;align-items:center;font:.82rem 'IBM Plex Mono',monospace}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--cy)}
+.links .btn{padding:7px 14px;color:#001316}.links .btn.o{color:var(--ink)}
+.burger{display:none;background:0;border:1px solid var(--ln);color:var(--ink);width:44px;height:40px;font-size:1.2rem}
+@media(max-width:900px){.burger{display:block}.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--ln);display:none}.links.open{display:flex}.links a{padding:15px 22px;border-top:1px solid var(--ln)}.links .btn{margin:12px 22px;text-align:center}}
+.quote{margin-top:26px;padding:6px 0 6px 18px;border-left:3px solid var(--co);font:700 clamp(1.1rem,3vw,1.6rem)/1.3 'Unbounded',sans-serif;max-width:26ch}
+.z{display:flex;gap:12px;padding:9px 12px;border:1px solid;margin-top:8px;font-size:.88rem;flex-wrap:wrap}.z b{font-family:'IBM Plex Mono',monospace;min-width:7ch}
+.math{font:.85rem 'IBM Plex Mono',monospace;color:var(--cy);margin-top:10px;overflow-x:auto;white-space:nowrap}
+#hud{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;font:.74rem/1.5 'IBM Plex Mono',monospace;background:rgba(2,12,18,.72);border:1px solid var(--ln);padding:6px 10px;pointer-events:none}
+#hud b{font-weight:500;font-size:.95rem}
+#tip{position:fixed;z-index:41;pointer-events:none;font:.75rem 'IBM Plex Mono',monospace;background:rgba(2,12,18,.85);border:1px solid var(--cy);padding:3px 8px;display:none;transform:translate(-50%,-140%);white-space:nowrap}
+#centro .wrap{display:flex;justify-content:flex-end}
+.ctl{width:min(100%,370px);max-height:calc(100svh - 150px);overflow:auto;font:.8rem/1.5 'IBM Plex Mono',monospace}
+.ctl small{display:block;color:var(--mute);margin-top:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cb{background:transparent;border:1px solid var(--ln);color:var(--ink);padding:8px 10px;font:inherit;cursor:pointer}
+.cb.on{background:var(--cy);color:#001316}.cb.go{border-color:var(--am);color:var(--am)}
+.ctl label{display:flex;justify-content:space-between;color:var(--mute);margin-top:8px}
+.ctl input{width:100%;accent-color:var(--cy);height:26px}
+#log,#sel{margin-top:6px;padding:10px;border:1px solid var(--ln);font-size:.76rem;color:var(--mute)}
+@media(max-width:700px){#centro{align-items:flex-end;padding-bottom:70px}.ctl{max-height:52svh}#hud{display:none}}
+.mail{display:inline-block;font:500 clamp(1rem,4.6vw,1.8rem) 'IBM Plex Mono',monospace;color:var(--cy);text-decoration:none;border-bottom:2px solid var(--am);margin:20px 0 24px;word-break:break-all}
+footer{padding:26px 0 60px;border-top:1px solid var(--ln);font:.78rem 'IBM Plex Mono',monospace;color:var(--mute);text-align:center;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="hud" class="mono">ISET <b id="hi">–</b> · IRET <b id="hr">–</b></div>
+<div id="tip"></div>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#5ff3ff" stroke-width="7"/><circle cx="50" cy="50" r="28" fill="none" stroke="#ffb347" stroke-width="7"/><circle cx="50" cy="50" r="11" fill="#ff5a4e"/></svg>EMOFLOW</a>
+ <button class="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+ <div class="links"><a href="#problema">El vacío</a><a href="#productos">Productos</a><a href="#metricas">Métricas</a><a href="#motor">Motor</a><a href="#libro">Libro</a><a class="btn o" href="#centro">Centro de mando</a><a class="btn" href="#contacto">Contacto</a></div>
+</div></nav>
+<main>
+<section class="hero" id="top" data-c="0,7.5,11.5" data-l="0,0,0"><div class="wrap">
+ <h1>EMOFLOW<small>Inteligencia Emocional Territorial</small></h1>
+ <p class="lead">Los territorios no colapsan de repente. Colapsan por sobrecarga emocional acumulada. Nosotros la medimos a tiempo.</p>
+ <div class="cta"><a class="btn" href="#contacto">Agendar conversación</a><a class="btn o" href="#centro">Probar el modelo</a><a class="btn o" href="https://a.co/d/09oSMEp2" target="_blank" rel="noopener noreferrer">Compra en Amazon</a></div>
+</div></section>
+
+<section id="problema" data-c="-6.5,4.6,6.5" data-l="0,.4,0"><div class="wrap">
+ <h2>Decisiones a ciegas</h2>
+ <p class="lead">Hoy la estabilidad se mide con PIB, aforo y riesgo estructural. La inestabilidad real emerge en otra dimensión, y entre ambas hay una brecha sistémica.</p>
+ <div class="g" style="max-width:760px"><div class="p"><h3 class="cy">Perspectiva tradicional</h3><p>Se mide lo económico y lo físico. Se cuenta gente, tránsito y exposición. Sin stock no hay saturación: solo conteo.</p></div>
+ <div class="p"><h3 class="am">La realidad</h3><p>Acumulación social, fatiga sistémica y puntos de ruptura que ningún indicador clásico registra hasta que ya es tarde.</p></div></div>
+ <p class="quote">La fatiga emocional se anticipa al colapso físico.</p>
+</div></section>
+
+<section id="productos" data-c="6.5,3.6,5.5" data-l="0,.5,0"><div class="wrap">
+ <h2>De la experiencia al territorio</h2>
+ <p class="lead">Cada experiencia es un vector con valencia, activación y significado. Se acumula en nodos, se superpone en campos y decae durante los traslados.</p>
+ <div class="math">UE → NE → CEL → CET · E(t+1) = E(t)·e^(−λd)</div>
+ <div class="g">
+  <article class="p"><h3 class="am">EMOFLOW Journey®</h3><p><b>Turismo y experiencias.</b> Optimiza la secuencia del visitante y anticipa la fatiga del destino con circuitos alternativos diseñados con datos, no con prohibiciones.</p></article>
+  <article class="p"><h3 class="cy">EMOFLOW Territory®</h3><p><b>Ciudad y urbanismo.</b> Gestiona la equidad emocional y mide el estrés crónico del habitante: nodos saturados, infraestructura frágil y redistribución hacia nodos con potencial latente.</p></article>
+ </div>
+</div></section>
+
+<section id="metricas" data-c="-4,3,4.5" data-l="1,.8,0"><div class="wrap">
+ <h2>No cuentan turistas, miden desgaste</h2>
+ <div class="g">
+  <div class="p"><h3>ISET</h3><p>Índice de Saturación Emocional Territorial: cuánto impacto soporta un área frente a su capacidad óptima.</p>
+   <div class="z" style="border-color:var(--gr)"><b style="color:var(--gr)">&lt; 0.60</b>Saludable</div>
+   <div class="z" style="border-color:var(--am)"><b style="color:var(--am)">0.60–0.85</b>En tensión</div>
+   <div class="z" style="border-color:var(--co)"><b style="color:var(--co)">&gt; 0.85</b>Sobrecarga</div></div>
+  <div class="p"><h3>IRET</h3><p>Índice de Riesgo Emocional Territorial: mide si el impacto se reparte con equidad. Cercano a 1, el territorio es resiliente; bajo o negativo, hay concentración y estrés crónico.</p><div class="math">IRET = 1 − σ(CET) / μ(CET)</div><p style="margin-top:10px">Ambos índices se calculan en vivo sobre el mapa.</p></div>
+ </div>
+</div></section>
+
+<section id="motor" data-c="3,5.5,-2" data-l="0,0,0"><div class="wrap">
+ <h2>Cero cajas negras</h2>
+ <p class="lead">EMOFLOW no predice emociones individuales. Mide estados emocionales colectivos, sin invadir la privacidad.</p>
+ <div class="g">
+  <div class="p"><h3>Módulo OSINT</h3><p>Señales públicas y conductuales: movilidad, discursos y eventos.</p></div>
+  <div class="p"><h3>Espacio de estados</h3><p>Motor estocástico no lineal con volatilidad endógena y umbrales críticos.</p><div class="math">dEᵢ/dt = −μuᵢEᵢ + ρᵢ(Eᵢᵐᵃˣ − Eᵢ)</div></div>
+  <div class="p"><h3>Simulación paramétrica</h3><p>Escenarios probabilísticos, validación Monte Carlo e ingeniería inversa: defines el objetivo y el motor calcula qué cambiar.</p></div>
+ </div>
+ <p class="lead" style="margin-top:24px">Visión 2030: que el análisis emocional territorial sea parte de la norma ISO-EMO y de los planes maestros urbanos.</p>
+</div></section>
+
+<section id="centro" data-c="0,10.2,3.4" data-l="0,0,0"><div class="wrap">
+ <div class="p ctl">
+  <h3 style="font-size:.95rem">Centro de mando</h3>
+  <small>Escenario</small><div class="row"><button class="cb on" data-x="1">Base</button><button class="cb" data-x="1.5">Temporada</button><button class="cb" data-x="2.1">Extremo</button></div>
+  <label for="ex">Exposición × <b id="exv"></b></label><input id="ex" type="range" min="0.4" max="2.4" step="0.05" value="1">
+  <label for="mu">Sensibilidad μ <b id="muv"></b></label><input id="mu" type="range" min="0.1" max="0.8" step="0.05" value="0.35">
+  <small>Ingeniería inversa</small><div class="row"><button class="cb go" id="solve">Resolver: −30% desequilibrio</button><button class="cb" id="rst">Reiniciar</button></div>
+  <div id="log">Define el objetivo y el motor calcula qué cargas desviar. Se redistribuye, no se prohíbe.</div>
+  <small>Nodo seleccionado (toca el mapa)</small><div id="sel"></div>
+  <p style="margin-top:12px;font-size:.7rem;color:var(--mute)">Datos sintéticos de demostración. El motor real usa señales OSINT agregadas, sin datos individuales.</p>
+ </div>
+</div></section>
+
+<section id="libro" data-c="0,3.2,11" data-l="0,1.2,0"><div class="wrap">
+ <h2>El estado emocional de las ciudades</h2>
+ <p class="lead">Las ciudades sienten: hacia una nueva inteligencia territorial.</p>
+ <div class="cta" style="margin-top:24px"><a class="btn" href="https://a.co/d/09oSMEp2" target="_blank" rel="noopener noreferrer">Compra en Amazon</a><a class="btn o" href="https://a.co/d/06VRAhmc" target="_blank" rel="noopener noreferrer">Pregúntale a Alexa</a></div>
+</div></section>
+
+<section id="contacto" data-c="0,5,9" data-l="0,.5,0"><div class="wrap" style="text-align:center">
+ <h2 style="margin-inline:auto">Midamos tu territorio</h2>
+ <p class="lead" style="margin:0 auto">Cuéntanos qué destino o ciudad quieres entender y te respondemos con una propuesta.</p>
+ <a class="mail" href="mailto:atem.emoflow@gmail.com?subject=Consulta%20EMOFLOW">atem.emoflow@gmail.com</a><br>
+ <a class="btn" href="mailto:atem.emoflow@gmail.com?subject=Consulta%20EMOFLOW">Escribir ahora</a>
+</div></section>
+</main>
+<footer>EMOFLOW Framework® · Architect of Territorial Emotional Metrics (A.T.E.M.) · © <span id="y"></span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var bt=$('.burger'),lk=$('.links');
+bt.onclick=function(){var o=lk.classList.toggle('open');bt.setAttribute('aria-expanded',o)};
+lk.onclick=function(e){if(e.target.tagName=='A'){lk.classList.remove('open');bt.setAttribute('aria-expanded',false)}};
+$('#y').textContent=new Date().getFullYear();
+if(!window.THREE){document.body.style.background='radial-gradient(circle at 50% 40%,#0b2a35,#02070c)';return}
+var D=[["Centro histórico",.5,.45,3.4,1.2],["Plaza mayor",.37,.34,2.6,1.1],["Mercado",.62,.3,2.8,1],["Puerto",.17,.5,2.3,1.1],["Costanera",.3,.7,1.9,.9],["Estación",.74,.55,2.2,1],["Mirador",.84,.27,1.5,1.3],["Barrio alto",.87,.7,.9,1.2],["Universidad",.55,.72,1.3,.9],["Parque",.43,.88,.5,.8],["Terminal",.12,.24,1.4,1],["Caleta",.1,.8,.8,1.1]];
+var N=D.map(function(d){return{nm:d[0],x:(d[1]-.5)*9,z:(d[2]-.5)*9,n0:d[3],k:d[4],n:d[3],t:d[3],s:0}});
+var st={ex:1,mu:.35,sel:N[0],hov:null};
+function S(o,n){return 1-Math.exp(-st.mu*o.k*(n==null?o.n:n)*st.ex)}
+function arr(ns){return N.map(function(o,i){return S(o,ns?ns[i]:null)})}
+function cvOf(a){var m=a.reduce(function(s,v){return s+v},0)/a.length,sd=Math.sqrt(a.reduce(function(s,v){return s+(v-m)*(v-m)},0)/a.length);return{m:m,c:sd/m}}
+var E=[],seen={};
+N.forEach(function(a,i){N.map(function(b,j){return[j,Math.hypot(a.x-b.x,a.z-b.z)]}).filter(function(p){return p[0]!=i}).sort(function(p,q){return p[1]-q[1]}).slice(0,2).forEach(function(p){var k=Math.min(i,p[0])+'-'+Math.max(i,p[0]);if(!seen[k]){seen[k]=1;E.push([i,p[0]])}})});
+function zc(v){return v<.6?'#7ee08f':v<=.85?'#ffb347':'#ff5a4e'}
+var PA=[.37,.95,1],PB=[1,.7,.28],PC=[1,.35,.31];
+function pal(t,c){var f=t<.5?PA:PB,g=t<.5?PB:PC,u=t<.5?t*2:(t-.5)*2;c.setRGB(f[0]+(g[0]-f[0])*u,f[1]+(g[1]-f[1])*u,f[2]+(g[2]-f[2])*u)}
+var R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,100);
+var AD=THREE.AdditiveBlending;
+var U={uN:{value:N.map(function(){return new THREE.Vector4()})},uT:{value:0}};
+var tm=new THREE.Mesh(new THREE.PlaneGeometry(10,10,170,170),new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:AD,side:THREE.DoubleSide,extensions:{derivatives:true},
+vertexShader:'uniform vec4 uN[12];varying float vH;varying vec2 vP;void main(){vec3 p=position;float h=0.;for(int i=0;i<12;i++){vec2 d=p.xy-uN[i].xy;h+=uN[i].z*exp(-dot(d,d)/(2.*uN[i].w*uN[i].w));}p.z=h;vH=h;vP=p.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+fragmentShader:'uniform float uT;varying float vH;varying vec2 vP;vec3 pal(float t){vec3 a=vec3(.37,.95,1.),b=vec3(1.,.7,.28),c=vec3(1.,.35,.31);return t<.5?mix(a,b,t*2.):mix(b,c,(t-.5)*2.);}void main(){float t=clamp(vH/1.9,0.,1.);float cl=vH*7.;float fw=fwidth(cl);float c=(1.-smoothstep(0.,fw*1.6,abs(fract(cl-.5)-.5)))*smoothstep(.02,.1,vH);vec2 g=vP*2.;vec2 fg=fwidth(g);vec2 gl=1.-smoothstep(vec2(0.),fg*1.2,abs(fract(g-.5)-.5));float grid=max(gl.x,gl.y)*.2;float sw=smoothstep(.92,1.,sin(vP.y*2.5-uT*1.3)*.5+.5);float e=1.-smoothstep(.72,1.,length(vP)/5.);float a=(c*.95+grid+sw*.3+t*.14+.03)*e;gl_FragColor=vec4(pal(t)*(1.+sw*1.5),a);}'}));
+tm.rotation.x=-Math.PI/2;sc.add(tm);
+var base=new THREE.Group(),bm=new THREE.LineBasicMaterial({color:0x5ff3ff,transparent:true,opacity:.5,blending:AD});
+[5.2,5.5,6].forEach(function(r,i){var pts=[];for(var a=0;a<=64;a++)pts.push(new THREE.Vector3(Math.cos(a/64*6.2832)*r,0,Math.sin(a/64*6.2832)*r));var l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),bm);l.material=bm.clone();l.material.opacity=.5-i*.15;base.add(l)});
+var tk=[];for(var a=0;a<72;a++){var q=a/72*6.2832,r0=5.5,r1=a%6?5.7:5.95;tk.push(new THREE.Vector3(Math.cos(q)*r0,0,Math.sin(q)*r0),new THREE.Vector3(Math.cos(q)*r1,0,Math.sin(q)*r1))}
+base.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(tk),bm));base.position.y=-.05;sc.add(base);
+function hAt(x,z){var h=0;N.forEach(function(o){var dx=x-o.x,dz=z-o.z;h+=o.amp*Math.exp(-(dx*dx+dz*dz)/(2*o.sg*o.sg))});return h}
+var tmp=new THREE.Color();
+N.forEach(function(o){o.sg=.8;o.amp=0;
+ o.beam=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1,6),new THREE.MeshBasicMaterial({transparent:true,opacity:.8,blending:AD,depthWrite:false}));
+ o.ring=new THREE.Mesh(new THREE.RingGeometry(.2,.24,40),new THREE.MeshBasicMaterial({transparent:true,opacity:.9,blending:AD,side:THREE.DoubleSide,depthWrite:false}));o.ring.rotation.x=-Math.PI/2;
+ o.dot=new THREE.Mesh(new THREE.SphereGeometry(.06,12,12),new THREE.MeshBasicMaterial());
+ sc.add(o.beam,o.ring,o.dot)});
+var EL=E.map(function(){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(25*3),3));var l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffb347,transparent:true,opacity:.4,blending:AD}));sc.add(l);return l});
+var PP=new THREE.BufferGeometry();PP.setAttribute('position',new THREE.BufferAttribute(new Float32Array(E.length*3*3),3));
+var pts=new THREE.Points(PP,new THREE.PointsMaterial({color:0xffeeb0,size:.07,transparent:true,blending:AD,depthWrite:false}));pts.frustumCulled=false;sc.add(pts);
+function arc(e,t,v){var a=N[e[0]],b=N[e[1]],x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;v.set(x,Math.max(hAt(x,z),0)+.12+Math.sin(t*Math.PI)*.5,z)}
+var V=new THREE.Vector3(),secs=$$('section[data-c]').map(function(s){return{el:s,c:s.dataset.c.split(',').map(Number),l:s.dataset.l.split(',').map(Number)}});
+var cp=new THREE.Vector3(0,7.5,11.5),cl=new THREE.Vector3(),tp=new THREE.Vector3(),tl=new THREE.Vector3(),mx=0,my=0,cur=null;
+function target(){var y=scrollY+innerHeight*.5,i=0,k;for(k=0;k<secs.length;k++)if(secs[k].el.offsetTop<=y)i=k;
+ var a=secs[i],b=secs[Math.min(i+1,secs.length-1)],f=Math.min(1,Math.max(0,(y-a.el.offsetTop-a.el.offsetHeight*.55)/(a.el.offsetHeight*.45)));f=f*f*(3-2*f);
+ var w=innerWidth/innerHeight<1?1.55:1;
+ tp.set(a.c[0]+(b.c[0]-a.c[0])*f,a.c[1]+(b.c[1]-a.c[1])*f,a.c[2]+(b.c[2]-a.c[2])*f);if(i!=4||f>0)tp.multiplyScalar(1);tp.x*=w;tp.y*=w;tp.z*=w;
+ tl.set(a.l[0]+(b.l[0]-a.l[0])*f,a.l[1]+(b.l[1]-a.l[1])*f,a.l[2]+(b.l[2]-a.l[2])*f)}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;cur=[e.clientX,e.clientY]});
+function pick(x,y){var b=null,bd=34;N.forEach(function(o){var d=Math.hypot(x-o.sx,y-o.sy);if(d<bd){bd=d;b=o}});return b}
+addEventListener('click',function(e){if(e.target.closest('.p,a,button,input,nav'))return;var b=pick(e.clientX,e.clientY);if(b)st.sel=b});
+var ex=$('#ex'),mu=$('#mu');
+function ctl(){st.ex=+ex.value;st.mu=+mu.value;$('#exv').textContent=st.ex.toFixed(2);$('#muv').textContent=st.mu.toFixed(2)}
+ex.oninput=function(){$$('[data-x]').forEach(function(b){b.classList.remove('on')});ctl()};mu.oninput=ctl;ctl();
+$$('[data-x]').forEach(function(b){b.onclick=function(){$$('[data-x]').forEach(function(q){q.classList.remove('on')});b.classList.add('on');ex.value=b.dataset.x;ctl()}});
+$('#solve').onclick=function(){
+ var s0=cvOf(arr()),tg=s0.c*.7,tot=0,f,tn;N.forEach(function(o){tot+=o.n});var mn=tot/N.length;
+ for(f=1;f>0;f-=.02){tn=N.map(function(o){return mn+(o.n-mn)*f});if(cvOf(arr(tn)).c<=tg)break}
+ if(f<=0)tn=N.map(function(){return mn});
+ var mv=N.map(function(o,i){return{o:o,p:(tn[i]-o.n)/o.n*100}}).sort(function(a,b){return a.p-b.p});
+ N.forEach(function(o,i){o.t=tn[i]});
+ var nm=function(a,sg){return a.map(function(x){return x.o.nm+' ('+sg+Math.abs(x.p).toFixed(0)+'%)'}).join(', ')};
+ $('#log').innerHTML='<b style="color:#ffb347">Resuelto hacia atrás</b> · IRET '+(1-s0.c).toFixed(3)+' → '+(1-cvOf(arr(tn)).c).toFixed(3)+'<br>Desviar carga desde '+nm(mv.slice(0,2),'−')+' hacia '+nm(mv.slice(-2).reverse(),'+')+'.'};
+$('#rst').onclick=function(){N.forEach(function(o){o.t=o.n0});$('#log').textContent='Define el objetivo y el motor calcula qué cargas desviar. Se redistribuye, no se prohíbe.'};
+var T0=performance.now(),vp=new THREE.Vector3();
+function frame(now){requestAnimationFrame(frame);
+ var t=rm?0:(now-T0)/1000,s=arr(),m=cvOf(s),i,k;
+ U.uT.value=t;base.rotation.y=t*.05;
+ N.forEach(function(o,j){o.n+=(o.t-o.n)*.07;o.s=s[j];o.amp+=(s[j]*1.7-o.amp)*.12;o.sg=.55+.25*o.k;U.uN.value[j].set(o.x,-o.z,o.amp,o.sg)});
+ N.forEach(function(o,j){var h=hAt(o.x,o.z),bh=.5+o.s*1.8,u=o===st.sel?1.5:1;pal(Math.min(1,o.s/.95),tmp);
+  o.beam.material.color.copy(tmp);o.ring.material.color.copy(tmp);o.dot.material.color.set(0xffffff);
+  o.beam.scale.set(u,bh,u);o.beam.position.set(o.x,h+bh/2,o.z);o.ring.position.set(o.x,h+.02,o.z);o.ring.scale.setScalar((1+.12*Math.sin(t*2+j))*u);o.dot.position.set(o.x,h+bh,o.z);
+  vp.set(o.x,h+bh,o.z).project(cam);o.sx=(vp.x+1)/2*innerWidth;o.sy=(1-vp.y)/2*innerHeight});
+ E.forEach(function(e,q){var p=EL[q].geometry.attributes.position;for(k=0;k<=24;k++){arc(e,k/24,V);p.setXYZ(k,V.x,V.y,V.z)}p.needsUpdate=true;
+  var d=Math.abs(s[e[0]]-s[e[1]]),hi=s[e[0]]>=s[e[1]];for(k=0;k<3;k++){var u=(t*.1*(.5+d*5)+k/3+q*.17)%1;arc(e,hi?u:1-u,V);PP.attributes.position.setXYZ(q*3+k,V.x,V.y,V.z)}});
+ PP.attributes.position.needsUpdate=true;
+ target();cp.lerp(tp,.06);cl.lerp(tl,.06);
+ cam.position.set(cp.x+mx*1.2,cp.y-my*.8,cp.z);cam.lookAt(cl);R.render(sc,cam);
+ var hv=cur?pick(cur[0],cur[1]):null,tip=$('#tip');
+ if(hv&&!matchMedia('(pointer:coarse)').matches){tip.style.display='block';tip.style.left=hv.sx+'px';tip.style.top=hv.sy+'px';tip.textContent=hv.nm+' · S '+hv.s.toFixed(2)}else tip.style.display='none';
+ $('#hi').textContent=m.m.toFixed(2);$('#hi').style.color=zc(m.m);$('#hr').textContent=(1-m.c).toFixed(3);
+ var v=st.sel.s;$('#sel').innerHTML='<b style="color:#fff">'+st.sel.nm+'</b><br>S = '+v.toFixed(2)+' · n = '+st.sel.n.toFixed(2)+'<br><span style="color:'+zc(v)+'">'+(v<.6?'Saludable: monitoreo estándar.':v<=.85?'En tensión: reducir estímulos, rediseñar rutas.':'Sobrecarga: activar desvíos y alertas tempranas.')+'</span>'}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
